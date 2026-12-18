@@ -9,16 +9,16 @@ We are excited to build the premier full-stack Python framework for data profess
 
 ### 1. Clone Repository & Setup Virtual Environment
 ```bash
-git clone https://github.com/rajboopathiking/pydataui.git
+git clone https://github.com/aiboopathiraj/pydataui.git
 cd pydataui
 
 # Create virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Install editable development & documentation dependencies
+# Install editable development dependencies
 pip install --upgrade pip
-pip install -e ".[dev,docs]"
+pip install -e ".[dev]"
 ```
 
 ### 2. Run Test Suite
@@ -28,11 +28,13 @@ pytest tests/ -q --ignore=tests/test_browser_security.py
 ```
 
 ### 3. Verify Documentation Site
-PyDataUI uses **Material for MkDocs** for 100% pure Markdown documentation:
+The docs site lives in `docs-site/` (Next.js static export published to GitHub Pages):
 ```bash
-mkdocs serve
-# Run strict build validation:
-mkdocs build --strict
+cd docs-site
+npm install
+npm run dev        # local preview at http://localhost:3000/pydataui/
+# Run the production build validation:
+npm run build
 ```
 
 ---
@@ -98,9 +100,10 @@ When creating a new component:
 
 ## 📚 Documentation Guidelines
 
-- **Pure Markdown**: All documentation in `docs/` must be pure Markdown (`.md`).
+- **Docs live in `docs-site/`**: Pages are React components under `docs-site/app/docs/`. The API reference is generated at build time from `docs-site/content/api-reference.md`.
+- **Real, runnable code samples**: Full examples shown on the site come from tested files in `examples/docs/` (rendered with `<CodeFile />`), so the code on the site is real and tested.
 - **Brand Hygiene**: Never use legacy or personal project handles or names in code, examples, or documentation. Always use `pydataui` or `PyDataUI Platform`.
-- **Strict Verification**: Always run `mkdocs build --strict` before submitting code.
+- **Strict Verification**: Always run `cd docs-site && npm run build` before submitting code.
 
 ---
 
@@ -115,6 +118,6 @@ When creating a new component:
 4. Verify tests and docs:
    ```bash
    pytest tests/ -q --ignore=tests/test_browser_security.py
-   mkdocs build --strict
+   cd docs-site && npm run build
    ```
 5. Submit your Pull Request referencing any open issues.

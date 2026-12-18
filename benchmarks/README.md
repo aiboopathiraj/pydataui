@@ -19,4 +19,4 @@ python benchmarks/run_benchmark.py
 python benchmarks/run_benchmark.py --requests 5000 --concurrency 100
 ```
 
-For full analysis and methodology, see [docs/BENCHMARKS.md](../docs/BENCHMARKS.md).
+For full analysis and methodology, see [the deployment benchmark section](https://aiboopathiraj.github.io/pydataui/docs/deployment/#bench).

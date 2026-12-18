@@ -3,7 +3,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 GENERATOR = PROJECT / "examples" / "generate_data_team_gallery.py"
-STATIC_GALLERY = PROJECT / "docs" / "examples" / "data-team-gallery.html"
+STATIC_GALLERY = PROJECT / "assets" / "examples" / "data-team-gallery.html"
 
 
 def _load_generator():

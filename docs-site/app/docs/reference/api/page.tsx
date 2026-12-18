@@ -26,7 +26,7 @@ export default function ApiReferencePage() {
       <P>
         Every public name exported by PyDataUI 2.26.1 — <strong>{total} exports</strong> across{' '}
         <strong>{modules.length} modules</strong>. This page is generated at build time from{' '}
-        <IC>docs/reference/components.md</IC> in the repository, so it cannot drift from the package. Filter by name or
+        <IC>content/api-reference.md</IC> in the docs site, so it cannot drift from the package. Filter by name or
         module, then click any export to copy its import statement.
       </P>
 

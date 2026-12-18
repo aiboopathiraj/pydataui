@@ -12,13 +12,12 @@ function slugify(moduleName: string): string {
 let cached: ApiReference | null = null;
 
 /**
- * Parse the repository's existing `docs/reference/components.md` at build time
- * so the API reference page is generated from the same markdown the MkDocs
- * site used — no hand-copied export list.
+ * Parse `content/api-reference.md` at build time so the API reference page is
+ * generated from the bundled markdown source — no hand-copied export list.
  */
 export function getApiReference(): ApiReference {
   if (cached) return cached;
-  const file = path.resolve(process.cwd(), '..', 'docs', 'reference', 'components.md');
+  const file = path.resolve(process.cwd(), 'content', 'api-reference.md');
   const raw = fs.readFileSync(file, 'utf8');
 
   const modules: ApiModule[] = [];

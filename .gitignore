@@ -50,8 +50,7 @@ www/
 .pulse_metrics*
 .*.db*
 
-# Documentation build
-site/
+# Documentation build (Next.js static export)
 docs-site/.next/
 docs-site/out/
 docs-site/next-env.d.ts

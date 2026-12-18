@@ -15,7 +15,7 @@ from pydataui.utils import escape_html
 
 from data_team_samples import SAMPLES
 
-OUTPUT = PROJECT / "docs" / "examples" / "data-team-gallery.html"
+OUTPUT = PROJECT / "assets" / "examples" / "data-team-gallery.html"
 CSS_PATH = PROJECT / "pydataui" / "styling" / "css" / "pydataui.css"
 
 _TAILWIND_CONFIG = {

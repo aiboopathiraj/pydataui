@@ -1,10 +1,10 @@
 // Post-build redirects for the static export.
 //
-// The previous MkDocs site published extensionless, directory-style URLs
-// (e.g. /pydataui/guides/fastapi/ and /pydataui/FASTAPI_INTEGRATION_GUIDE/)
-// plus every legacy redirect from mkdocs.yml. GitHub Pages is still serving
-// those URLs from inbound links and search results, so this script emits a
-// tiny static redirect page for each one inside `out/`.
+// The previous documentation site published extensionless, directory-style
+// URLs (e.g. /pydataui/guides/fastapi/ and /pydataui/FASTAPI_INTEGRATION_GUIDE/)
+// plus legacy aliases. GitHub Pages may still receive those URLs from inbound
+// links and search results, so this script emits a tiny static redirect page
+// for each one inside `out/`.
 
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ if (!existsSync(outDir)) {
   process.exit(1);
 }
 
-// New-site routes, keyed by the old MkDocs markdown source path.
+// New-site routes, keyed by the old markdown page path.
 const mdRoutes = {
   'index.md': '/docs/',
   'getting-started.md': '/docs/getting-started/',
@@ -38,8 +38,8 @@ const mdRoutes = {
   'community.md': '/docs/community/',
 };
 
-// Legacy redirect map from mkdocs.yml (old URL -> old markdown target).
-const mkdocsRedirects = {
+// Legacy redirect map (old URL slug -> old markdown target).
+const legacyRedirects = {
   'STREAMLIT_MIGRATION_AND_RAPID_PROTOTYPING_GUIDE.md': 'guides/streamlit-migration.md',
   'STREAMLIT_TO_PYDATAUI_COOKBOOK.md': 'guides/streamlit-migration.md',
   'PYDATAUI_VS_REACT_AND_STREAMLIT.md': 'index.md',
@@ -121,14 +121,14 @@ function emit(relDir, destination) {
   written += 1;
 }
 
-// 1. Current MkDocs pages: docs/guides/fastapi/ -> /pydataui/docs/integrations/fastapi/
+// 1. Old guide pages: guides/fastapi/ -> /pydataui/docs/integrations/fastapi/
 for (const [source, destination] of Object.entries(mdRoutes)) {
   if (source === 'index.md') continue;
   emit(source.replace(/\.md$/, ''), destination);
 }
 
-// 2. Legacy redirect pages: FASTAPI_INTEGRATION_GUIDE/ -> /pydataui/docs/integrations/fastapi/
-for (const [source, mdTarget] of Object.entries(mkdocsRedirects)) {
+// 2. Legacy alias pages: FASTAPI_INTEGRATION_GUIDE/ -> /pydataui/docs/integrations/fastapi/
+for (const [source, mdTarget] of Object.entries(legacyRedirects)) {
   const destination = mdRoutes[mdTarget];
   if (!destination) {
     console.warn(`redirects: no route mapped for ${mdTarget}`);

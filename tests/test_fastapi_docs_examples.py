@@ -1,6 +1,6 @@
 """
 Verification tests covering the FastAPI + PyDataUI integration patterns documented
-in docs/FASTAPI_INTEGRATION_GUIDE.md and runnable examples.
+in the FastAPI integration guide and runnable examples.
 """
 import html
 import importlib

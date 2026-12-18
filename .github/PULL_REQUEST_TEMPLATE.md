@@ -15,5 +15,5 @@ Fixes # (issue)
 - [ ] I have added tests that prove my fix is effective or that my feature works.
 - [ ] New and existing unit tests pass locally with my changes (`pytest tests/`).
 - [ ] Documentation has been updated to reflect the changes (if applicable).
-- [ ] `mkdocs build --strict` passes with 0 warnings.
+- [ ] `cd docs-site && npm run build` passes with 0 errors.
 - [ ] I have verified that no personal or obsolete brand references exist in my code.

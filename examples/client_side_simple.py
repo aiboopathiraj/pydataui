@@ -15,7 +15,7 @@ Demonstrates:
 - Alpine directives (`x_on`, `x_show`, `x_data`) on plain PyDataUI components.
 - A server-computed Plotly chart refreshed via `data_url` + `watch_keys`.
 
-This mirrors the worked example in docs/CLIENT_SIDE_AND_SSR_GUIDE.md (section 10).
+This mirrors the worked example in the client-side state guide (https://aiboopathiraj.github.io/pydataui/docs/core/state/).
 """
 import plotly.express as px
 import pydataui as pdu

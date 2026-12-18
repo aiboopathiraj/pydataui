@@ -297,17 +297,6 @@ def show_version(args):
 
 def open_docs(args):
     import webbrowser
-    # Check for local compiled MkDocs HTML site first
-    candidates = [
-        Path.cwd() / "site" / "index.html",
-        Path(__file__).resolve().parent.parent.parent / "site" / "index.html",
-    ]
-    for c in candidates:
-        if c.exists():
-            print(f"📖 Opening local PyDataUI documentation: file://{c}")
-            webbrowser.open(f"file://{c}")
-            return
-
     docs_url = "https://aiboopathiraj.github.io/pydataui/"
     print(f"🌐 Opening PyDataUI documentation: {docs_url}")
     webbrowser.open(docs_url)

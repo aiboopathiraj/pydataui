@@ -60,12 +60,6 @@ data = [
 tunnel = [
     "pyngrok>=7.0.0",
 ]
-docs = [
-    "mkdocs>=1.6.0",
-    "mkdocs-material>=9.5.0",
-    "pymdown-extensions>=10.0",
-    "mkdocs-redirects>=1.2.0",
-]
 dev = [
     "pytest>=7.0.0",
     "anyio>=4.0.0",
@@ -73,8 +67,6 @@ dev = [
     "plotly>=5.0.0",
     "pillow>=10.0.0",
     "rich>=12.0.0",
-    "mkdocs>=1.6.0",
-    "mkdocs-material>=9.5.0",
 ]
 all = [
     "pandas>=1.5.0",
