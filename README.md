@@ -48,7 +48,7 @@ Developers love Streamlit's 10-second procedural syntax (`st.title`, `st.metric`
 **v2.2.2 Platform, DX & Concurrency Additions:**
 - **Non-Blocking Runtime & Guardrails (`pydataui/session.py`, `pydataui/app.py`, `pydataui bench`)**: Per-session locking in `SessionManager` (no cross-user store I/O blocking), `asyncio.to_thread` offloading on HTMX events, Inspector `slow_handler` / `large_session` warnings, and built-in `pydataui bench` concurrency/latency/session-isolation CLI.
 - **Resumable Offline DX & Zero-Build Canvas/JS Islands**: Opt-in `offline_queue=True` + `pdu.offline_banner()` with CSRF-refreshed reconnect replay, `@pdu.island(inline_js=...)` served from `/_pdu/island/<slug>.js` (no npm required), built-in `pdu.canvas()` 60–120 FPS canvas island, and `pydataui add island <Name>` React/Vite scaffold.
-- **Honest Architecture & Limits Reference**: See [docs/CAPABILITIES_AND_LIMITATIONS.md](docs/CAPABILITIES_AND_LIMITATIONS.md) for full details on what PyDataUI implements, what requires configuration, and what is architecturally out of scope vs React/Next.js.
+- **Honest Architecture & Limits Reference**: See [docs/production.md](docs/production.md) for full details on what PyDataUI implements, what requires configuration, and what is architecturally out of scope vs React/Next.js.
 - **Declarative Schema Models, Migrations & Auto-Admin (`pdu.Model`, `app.admin()`, `pydataui db migrate`)**: Define Pydantic-backed SQL tables, run additive `ALTER TABLE` migrations automatically across SQLite/Postgres, and mount RBAC + CSRF-protected CRUD + CSV export admin portals in one line.
 - **Zero-Config OAuth2 / OIDC + Passwordless Magic Links**: `GitHubOAuth`, `GoogleOAuth`, `OIDCProvider`, single-use `issue_magic_link()`, session fixation rotation, and automatic social login buttons on `LoginPage`.
 - **AI Token, Tool-Call, Citation & Widget SSE Streaming (`StreamChat`, `@app.ai_stream`)**: Stream LLM tokens alongside live status badges, citations, interactive PyDataUI components, and `AbortController` cancel support.
@@ -134,7 +134,7 @@ Forget the flat, rigid look of Streamlit and Gradio apps. PyDataUI ships **52 bu
 
 </div>
 
-> Every curated theme includes both a hand-tuned **Light Mode** and **Dark Mode** (switchable in `0 ms` with `pdu.theme_toggle()` or live `pdu.theme_picker()`), plus the 20 standard Tailwind palettes (`zinc`, `violet`, `emerald`, etc.). Inspect all 33 real Chromium screenshots in [`docs/CUSTOMIZATION.md`](docs/CUSTOMIZATION.md).
+> Every curated theme includes both a hand-tuned **Light Mode** and **Dark Mode** (switchable in `0 ms` with `pdu.theme_toggle()` or live `pdu.theme_picker()`), plus the 20 standard Tailwind palettes (`zinc`, `violet`, `emerald`, etc.). Inspect all 33 real Chromium screenshots in [`docs/concepts/themes.md`](docs/concepts/themes.md).
 
 <div align="center">
 
@@ -600,7 +600,7 @@ Here is the architectural reason why:
 
 ## 🔌 Full FastAPI & Starlette Production Integration
 
-Because PyDataUI runs on native FastAPI and Starlette, **100% of FastAPI and Starlette features work out of the box**. Read the full **[FastAPI + PyDataUI Complete Integration Guide](docs/FASTAPI_INTEGRATION_GUIDE.md)** (covers `pdu.get_fastapi()`, `APIRouter`, `Depends()`, `lifespan`, CORS, CSRF, sub-mount guarantees, and `TestClient` recipes) or jump straight into [`examples/fastapi_track1_unified.py`](examples/fastapi_track1_unified.py).
+Because PyDataUI runs on native FastAPI and Starlette, **100% of FastAPI and Starlette features work out of the box**. Read the full **[FastAPI + PyDataUI Complete Integration Guide](docs/guides/fastapi.md)** (covers `pdu.get_fastapi()`, `APIRouter`, `Depends()`, `lifespan`, CORS, CSRF, sub-mount guarantees, and `TestClient` recipes) or jump straight into [`examples/fastapi_track1_unified.py`](examples/fastapi_track1_unified.py).
 
 ### 1. Direct Access to Underlying FastAPI Application
 Access the underlying FastAPI instance at any time to register routers, background tasks, custom exception handlers, or dependency injection:
@@ -1139,7 +1139,7 @@ PyDataUI delivers the clean declarative component and state model developers lov
 * **Bi-Directional WebSocket Streaming:** `@pdu.channel("ticker")` and `with pdu.live_channel("ticker"):` for sub-millisecond telemetry.
 * **Modern Design Tokens:** Native Tailwind utility classes (`class_name="..."`) and 20+ official Shadcn theme presets.
 
-See [docs/PYDATAUI_VS_REFLEX.md](docs/PYDATAUI_VS_REFLEX.md) for the full architectural breakdown.
+See [docs/index.md](docs/index.md) for the full architectural breakdown.
 
 ---
 
@@ -1153,7 +1153,7 @@ PyDataUI is powered directly by the **FastAPI and Starlette ASGI ecosystem**, de
 4. **Bi-Directional WebSockets**: Built-in native WebSocket routing at `/_pdu/ws/{channel_name}` with full support for HTMX WebSocket extensions (`htmx-ws.js`).
 5. **Seamless Middleware Stack**: 100% compatible with Starlette CORS, GZip, Session, and security middlewares.
 
-> **Scope note:** PyDataUI is HTML-over-the-wire (`HTMX` + `Alpine` + FastAPI SSR, with optional `@pdu.island` client JS/React escape hatches), not a React Virtual DOM runtime. See [docs/CAPABILITIES_AND_LIMITATIONS.md](docs/CAPABILITIES_AND_LIMITATIONS.md) for what is supported vs. out of scope.
+> **Scope note:** PyDataUI is HTML-over-the-wire (`HTMX` + `Alpine` + FastAPI SSR, with optional `@pdu.island` client JS/React escape hatches), not a React Virtual DOM runtime. See [docs/production.md](docs/production.md) for what is supported vs. out of scope.
 
 ### Multi-Worker Production Deployment (Uvicorn & Granian)
 
@@ -1267,7 +1267,7 @@ You can create your own open-source component library, publish it to PyPI, and s
 ### 4. Join the Community Showcase & Registry
 Did you build a cool component library, dashboard template, or AI agent UI with PyDataUI?
 - **Publish on your GitHub**: Tag it with `#pydataui` and `#pydataui-components`.
-- **Submit a PR**: Open a PR to add your repository to the official [Community Components & JSX Guide](docs/COMMUNITY_COMPONENTS_AND_JSX_GUIDE.md) and get featured on the documentation site!
+- **Submit a PR**: Open a PR to add your repository to the official [Community Components & JSX Guide](docs/concepts/components.md) and get featured on the documentation site!
 
 ---
 

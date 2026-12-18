@@ -67,3 +67,4 @@ android/local.properties
 ios/DerivedData/
 ios/build/
 ios/Pods/
+.venv-docs/

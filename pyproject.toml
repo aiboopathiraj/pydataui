@@ -64,6 +64,7 @@ docs = [
     "mkdocs>=1.6.0",
     "mkdocs-material>=9.5.0",
     "pymdown-extensions>=10.0",
+    "mkdocs-redirects>=1.2.0",
 ]
 dev = [
     "pytest>=7.0.0",

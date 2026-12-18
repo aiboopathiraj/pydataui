@@ -1,0 +1,17 @@
+/* PyDataUI docs — hero + cards (Material variables only, dark-mode safe) */
+.hero { text-align: center; margin: 1.2rem auto 2rem; max-width: 52rem; }
+.hero-banner { width: min(720px, 100%); height: auto; border-radius: .6rem; }
+.hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); line-height: 1.15; margin-top: 1rem; }
+.hero-cta { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin: 1.2rem 0 .8rem; }
+.hero .md-button { margin: .15rem; }
+.star-strip {
+  text-align: center; padding: 1.4rem 1rem; margin: 2rem 0 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .6rem; background: var(--md-code-bg-color);
+}
+.grid.cards > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 0; padding: 0; }
+.grid.cards > ul > li {
+  list-style: none; border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .55rem; padding: 1rem 1.1rem; transition: border-color .15s, transform .15s;
+}
+.grid.cards > ul > li:hover { border-color: var(--md-primary-fg-color); transform: translateY(-2px); }
