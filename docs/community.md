@@ -1,14 +1,14 @@
 # Community & contributing
 
 PyDataUI is open source (MIT). Issues, examples and docs improvements are all welcome —
-the fastest way to help is to [open an issue](https://github.com/rajboopathiking/pydataui/issues)
+the fastest way to help is to [open an issue](https://github.com/aiboopathiraj/pydataui/issues)
 with a minimal runnable example, or fix a doc page that confused you.
 
-- **Source:** <https://github.com/rajboopathiking/pydataui>
+- **Source:** <https://github.com/aiboopathiraj/pydataui>
 - **PyPI:** <https://pypi.org/project/pydataui/> — `pip install pydataui`
-- **Contributing guide:** <https://github.com/rajboopathiking/pydataui/blob/main/CONTRIBUTING.md>
-- **Code of conduct:** <https://github.com/rajboopathiking/pydataui/blob/main/CODE_OF_CONDUCT.md>
-- **Examples to copy from:** [`examples/`](https://github.com/rajboopathiking/pydataui/tree/main/examples) —
+- **Contributing guide:** <https://github.com/aiboopathiraj/pydataui/blob/main/CONTRIBUTING.md>
+- **Code of conduct:** <https://github.com/aiboopathiraj/pydataui/blob/main/CODE_OF_CONDUCT.md>
+- **Examples to copy from:** [`examples/`](https://github.com/aiboopathiraj/pydataui/tree/main/examples) —
   dashboards, AI chat, FastAPI mounting, CRUD, SaaS skeletons. If you build something reusable,
   a PR adding it there (with a README note) is the best kind of contribution.
 
@@ -21,7 +21,7 @@ keep it that way so examples can't silently rot.
 ## Star the project
 
 If PyDataUI saved you a frontend rewrite, a ⭐ on GitHub genuinely helps other Python
-developers discover it: <https://github.com/rajboopathiking/pydataui>
+developers discover it: <https://github.com/aiboopathiraj/pydataui>
 
 ## Writes & talks
 

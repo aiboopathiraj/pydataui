@@ -7,12 +7,12 @@
 [![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://pypi.org/project/pydataui/)
 [![Tests](https://img.shields.io/badge/tests-371%20passed%20(100%25)-emerald.svg)](https://github.com/rajboopathiking/pydataui/actions)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-indigo.svg)](https://rajboopathiking.github.io/pydataui/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-indigo.svg)](https://aiboopathiraj.github.io/pydataui/)
 
 **The Embedded Streamlit-Like Python Web Framework Built Natively Into FastAPI.**  
 *Data Scientists • AI Engineers • FastAPI Teams • MLOps Engineers*
 
-[🌐 Documentation Website](https://rajboopathiking.github.io/pydataui/) • [🚀 Main Track (Streamlit DX)](#-track-1-main-track-streamlit-style-dx--upgraded-for-production) • [🔌 FastAPI Integration](#-full-fastapi--starlette-production-integration) • [⚡ Track 2 (Declarative)](#-track-2-reflex-style-declarative-apps-optional-scale-tier) • [🌐 Community JSX](#-community-components--developer-contributions-build--publish-with-pdufrom_jsx) • [📦 Optional Surfaces (TUI, Desktop, Mobile)](#-secondary--optional-surfaces-tui-desktop--mobile)
+[🌐 Documentation Website](https://aiboopathiraj.github.io/pydataui/) • [🚀 Main Track (Streamlit DX)](#-track-1-main-track-streamlit-style-dx--upgraded-for-production) • [🔌 FastAPI Integration](#-full-fastapi--starlette-production-integration) • [⚡ Track 2 (Declarative)](#-track-2-reflex-style-declarative-apps-optional-scale-tier) • [🌐 Community JSX](#-community-components--developer-contributions-build--publish-with-pdufrom_jsx) • [📦 Optional Surfaces (TUI, Desktop, Mobile)](#-secondary--optional-surfaces-tui-desktop--mobile)
 
 </div>
 
@@ -1277,13 +1277,13 @@ PyDataUI focuses first on being **the cleanest embedded Streamlit-like UI layer 
 
 * 📟 **Terminal UI (TUI)**: Run interactive Rich/ASCII dashboards (`pdu.run_tui()` / `pydataui tui app.py --once`) directly over SSH or in headless GPU clusters without opening web ports.
 * 💻 **Desktop Apps (Tauri / pywebview)**: Package into a standalone ~15 MB desktop `.app` or `.exe` (`pdu.run(desktop=True)`) with zero Electron bloat.
-* 📱 **Mobile Apps & PWA (Capacitor / iOS / Android)**: Wrap as PWA or native mobile apps when needed ([Documentation](https://rajboopathiking.github.io/pydataui/MOBILE_AND_DESKTOP/)).
+* 📱 **Mobile Apps & PWA (Capacitor / iOS / Android)**: Wrap as PWA or native mobile apps when needed ([Documentation](https://aiboopathiraj.github.io/pydataui/MOBILE_AND_DESKTOP/)).
 
 ---
 
 ## 🤝 Community & Support
 
-* 📖 **Full Documentation**: [https://rajboopathiking.github.io/pydataui/](https://rajboopathiking.github.io/pydataui/)
+* 📖 **Full Documentation**: [https://aiboopathiraj.github.io/pydataui/](https://aiboopathiraj.github.io/pydataui/)
 * 📦 **PyPI Package**: [https://pypi.org/project/pydataui/](https://pypi.org/project/pydataui/)
 * ⭐ **GitHub Star**: Support the project by starring the repository on GitHub!
 

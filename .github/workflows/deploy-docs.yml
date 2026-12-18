@@ -5,16 +5,15 @@ on:
     branches:
       - main
     paths:
-      - 'docs/**'
+      - 'docs-site/**'
+      - 'docs/reference/components.md'
       - 'examples/docs/**'
-      - 'mkdocs.yml'
+      - 'examples/counter_app.py'
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: 'pages'
@@ -27,34 +26,36 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          fetch-depth: 0
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'docs-site/package-lock.json'
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - name: Install site dependencies
+        working-directory: docs-site
+        run: npm ci
 
-      - name: Install Documentation Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install mkdocs mkdocs-material pymdown-extensions mkdocs-redirects
+      # Builds the static export into docs-site/out and appends the legacy
+      # MkDocs URL redirects (see docs-site/scripts/redirects.mjs).
+      # The site reads real files from ../examples and ../docs at build time,
+      # so the full repository checkout above is required.
+      - name: Build static site
+        working-directory: docs-site
+        run: npm run build
 
-      - name: Build Documentation Site
-        run: mkdocs build
+      - name: Disable Jekyll processing
+        run: touch docs-site/out/.nojekyll
 
       - name: Deploy to gh-pages branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdocs gh-deploy --force
-
-      - name: Upload GitHub Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: site/
-
-      - name: Deploy to GitHub Pages (Actions)
-        id: deployment
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs-site/out
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: 'docs: deploy Next.js docs site'

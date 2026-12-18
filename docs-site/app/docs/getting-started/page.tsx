@@ -120,6 +120,7 @@ pip install "pydataui[all]"       # everything`}
           ['Require login, roles and API keys', <Link key="a" href="/docs/integrations/auth">Auth &amp; security</Link>],
           ['Build an AI copilot with streaming', <Link key="ai" href="/docs/integrations/ai">AI &amp; streaming</Link>],
           ['Migrate existing Streamlit code', <Link key="m" href="/docs/core/state#streamlit-migration">Streamlit migration table</Link>],
+          ['Look up any export or import path', <Link key="r" href="/docs/reference/api">API reference</Link>],
           ['Ship to production', <Link key="p" href="/docs/deployment">Deployment</Link>],
         ]}
       />

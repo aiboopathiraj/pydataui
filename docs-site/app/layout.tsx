@@ -71,7 +71,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="footer-links">
               <Link href="/docs">Docs</Link>
               <Link href="/docs/getting-started">Quickstart</Link>
+              <Link href="/docs/reference/api">API reference</Link>
               <Link href="/docs/cheat-sheet">Cheat sheet</Link>
+              <Link href="/docs/community">Community</Link>
               <a href="https://github.com/aiboopathiraj/pydataui" target="_blank" rel="noreferrer">GitHub</a>
               <a href="https://pypi.org/project/pydataui/" target="_blank" rel="noreferrer">PyPI</a>
               <a href="https://github.com/aiboopathiraj/pydataui/issues" target="_blank" rel="noreferrer">Issues</a>

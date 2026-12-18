@@ -32,10 +32,10 @@ const mdRoutes = {
   'guides/fastapi.md': '/docs/integrations/fastapi/',
   'guides/auth.md': '/docs/integrations/auth/',
   'guides/streamlit-migration.md': '/docs/core/state/#streamlit-migration',
-  'reference/components.md': '/docs/core/components/',
+  'reference/components.md': '/docs/reference/api/',
   'reference/quickref.md': '/docs/cheat-sheet/',
   'production.md': '/docs/deployment/',
-  'community.md': '/docs/',
+  'community.md': '/docs/community/',
 };
 
 // Legacy redirect map from mkdocs.yml (old URL -> old markdown target).

@@ -1,98 +1,83 @@
-# PyDataUI Docs — Developer-First Plan
-**Target:** https://rajboopathiking.github.io/pydataui/ (MkDocs Material today)
-**Goal (only goal):** attract developers → first app runs in <2 minutes → GitHub ⭐ + `pip install pydataui` usage.
-  Today: **1 star**. Every design decision below is judged by that funnel.
-**Status:** ✅ IMPLEMENTED in `pydataui-repo/` (MkDocs, `mkdocs build --strict` passes; old docs preserved in `legacy-docs/`, all 45 old URLs redirect). Not yet pushed — push to `main` triggers `deploy-docs.yml`.
+# PyDataUI Docs Site — Final Notes
 
----
+**Live site:** https://aiboopathiraj.github.io/pydataui/ (GitHub Pages, `gh-pages` branch, legacy source `/`)
+**Source:** `docs-site/` — Next.js 16 App Router + React 19 + TypeScript, static export (`output: 'export'`)
+**Status:** implemented, verified locally, ready to deploy via `.github/workflows/deploy-docs.yml`
 
-## 1. Why current docs lose developers (verified on live site)
-1. **45 pages**, URLs like `/STREAMLIT_MIGRATION_AND_RAPID_PROTOTYPING_GUIDE/` — unmemorable, unshareable.
-   Two blog posts + a LinkedIn post are published *inside* the docs.
-2. **Jargon navigation:** "Main Track (Streamlit DX on FastAPI)", "Declarative Scale (Reflex Track)",
-   "Secondary & Optional Surfaces" — a first-time dev cannot guess where to click.
-3. **Homepage = wall of text:** 52-themes list (24 names in one sentence), an 80-column ASCII architecture
-   diagram, and a 13-row comparison table all sit *before* the visitor reaches a runnable example.
-4. **Wrong first example:** the Quick Start opens with the long declarative `Container/Card/Flex` API —
-   while the actual selling point ("Streamlit-simple but on FastAPI, 0 script re-runs") is the short
-   procedural `pdu.write(df)` / `pdu.metric()` style. Two APIs, no clear "start here".
-5. **Conflicting claims to reconcile before redesigning** (must fix, not decorate):
-   GitHub README says "powered by pyrustapi (Rust)", PyPI v2 says "native FastAPI, no Rust compilation";
-   versions mix `0.2.1` fixes with `2.26.1` features on the same pages. One source of truth needed.
-6. What already works — keep it: MkDocs Material (fast, searchable, GitHub-Pages native), real code
-   snippets, honest `CAPABILITIES_AND_LIMITATIONS` page, comparison table, tutorials (AI chat, dashboard, RBAC).
+## Goal
+Developer-first documentation that attracts Python developers and turns visitors into `pip install pydataui` users
+and GitHub stars. Every page shows runnable code first, explanation second; the existing docs content is preserved
+and rewritten as a polished HTML/CSS/JS site (no MkDocs Material).
 
-## 2. Principle: code-first, 5-second rule
-A developer landing on the docs must, **without scrolling**, see: what it is (1 line), the 5-line app,
-`pip install`, and a "⭐ Star on GitHub" button. Prose is the garnish; **every concept page follows
-Show → Run → Explain**: runnable snippet first (copy button), screenshot/GIF of output second, 3–5 lines of
-explanation last. If a page has no complete runnable example, it isn't finished.
+## How content maps to the existing `docs/*.md`
+The markdown files in `docs/` remain the source content; each one is represented by a page in the new UI:
 
-## 3. New information architecture (45 pages → ~16, Diátaxis)
-```
-Home            /                     hero + quickstart + why (see §4)
-Get Started     /getting-started/     install, 5-min first app, project layout
-Guides          /guides/dashboard/    analytics dashboard end-to-end (code at every step)
-                /guides/ai-chat/      AI agent chat (from existing tutorial)
-                /guides/auth/         JWT + RBAC + API keys (from AUTHENTICATION)
-                /guides/fastapi/      embed in / mount on existing FastAPI (pdu.get_fastapi, pdu.mount)
-                /guides/streamlit-migration/  side-by-side st.* → pdu.* conversion table + code
-Concepts        /concepts/state/      State, StateVar, reactivity, 0 re-runs (how HTMX swap works)
-                /concepts/components/ layout, forms, data, charts — gallery with snippet per component
-                /concepts/themes/     52 themes: visual picker grid, ONE code block, not 24 names in prose
-                /concepts/sharing/    share=True tunnels, notebooks/Colab
-Reference       /reference/components/  auto-generated signatures (mkdocstrings from source, never hand-written)
-                /reference/api/         auto REST/OpenAPI at /api/{State}
-Production      /production/          deploy, sessions/CSRF hardening, benchmarks (measured, dated)
-                /production/limits/   capabilities & limitations (keep — honesty is a feature)
-Community       /community/           contributing, code of conduct, templates gallery
-```
-Retired/merged: blog + LinkedIn posts → move to GitHub Discussions/Medium; duplicate
-`PRODUCTION_READINESS*`, `MIGRATION_*`, `*_GUIDE` overlaps → merged into the pages above,
-with **URL redirects** (mkdocs-redirects) from every old path so existing links/search results survive.
+| Existing markdown | New route |
+|---|---|
+| `docs/index.md` | `/` (landing) and `/docs` (Introduction) |
+| `docs/getting-started.md` | `/docs/getting-started` |
+| `docs/concepts/state.md` (incl. Streamlit migration) | `/docs/core/state` |
+| `docs/concepts/components.md` | `/docs/core/components` |
+| `docs/guides/dashboard.md` + data-science notes | `/docs/core/data` |
+| `docs/guides/fastapi.md` | `/docs/integrations/fastapi` |
+| `docs/guides/auth.md` | `/docs/integrations/auth` |
+| `docs/guides/ai-chat.md` | `/docs/integrations/ai` |
+| `docs/concepts/themes.md` | `/docs/customize/themes` |
+| `docs/production.md` + `docs/concepts/sharing.md` | `/docs/deployment` |
+| `docs/reference/quickref.md` | `/docs/cheat-sheet` |
+| `docs/community.md` | `/docs/community` |
+| `docs/reference/components.md` | `/docs/reference/api` (parsed at build time by `lib/apiReference.ts` — 407 exports, 38 modules) |
 
-## 4. Homepage wireframe (top → bottom, each block ≤1 screen)
-1. **Hero:** logo · *"Streamlit-simple Python UI. Real FastAPI underneath. Zero JavaScript."*
-   `pip install pydataui` [copy btn] · [⭐ Star on GitHub] · [▶ 5-min quickstart]
-   Runtime badges: PyPI version, Python ≥3.9, tests, license, downloads (shields.io, live).
-2. **The 10-second app:** left = complete `app.py` (~15 lines: dashboard with `pdu.write(df)`, `pdu.metric`, chart);
-   right = animated GIF/screenshot of it running. Tabs: `pip` / `uv` / `poetry`. Output URL shown.
-3. **Streamlit → PyDataUI in 30 s:** 6-row conversion table (`st.write`→`pdu.write`, `st.sidebar`→`with pdu.sidebar():`, …) — the #1 migration hook, with full guide link.
-4. **Why (5 bullets max):** 0 script re-runs · runs *inside* your FastAPI app (`/docs` Swagger free) ·
-   auto REST from State · JWT/RBAC/API keys · `share=True` public link. Each bullet links to its guide.
-5. **Pick your path (3 cards):** "I have a FastAPI app" → /guides/fastapi/ · "I'm migrating from Streamlit" → /guides/streamlit-migration/ · "Building a dashboard/AI app" → /guides/.
-6. **Mini comparison table** (PyDataUI vs Streamlit vs Reflex, 6 rows only — full version in Concepts).
-7. **Footer strip:** GitHub, PyPI, Medium, "Star us — it genuinely helps" + contributing link.
+Additional pages written for gaps in the old docs: Forms & validation (`/docs/core/forms`), Routing & pages
+(`/docs/core/routing`), CLI reference (`/docs/cli`).
 
-## 5. Code & interactivity rules (developer-friendly means fast to copy-run)
-- Every snippet: complete & runnable standalone (`imports → app → run`), copy button, filename shown (`app.py`), expected output/URL noted.
-- Tabs for variants (pip/uv, procedural/declarative) using MkDocs `tabbed` blocks — never two conflicting examples in prose.
-- Light-only interactivity on GitHub Pages: copy buttons, tabbed installs, theme-picker screenshot grid, collapsible "deep dive" sections. **No 3D/WebGL/games** — docs must load fast and read well printed/on mobile.
-- Syntax theme + dark mode default; line-length ≤88 in examples so they copy into real projects unchanged.
-- `QUICKREF`/cheat-sheet page: one-page component cheat sheet (the most-shared page type for devs).
+## Content & code rules
+- Code examples shown in full (`CodeFile`) are real, tested Python files in `examples/docs/*.py` and
+  `examples/counter_app.py`, read at build time via `lib/snippets.ts`. They are only code samples embedded in the
+  pages — nothing extra is added to the `pydataui` package.
+- Short fragments use inline `CodeBlock` / `Terminal` with Shiki syntax highlighting and copy buttons.
+- `lib/apiReference.ts` parses the existing `docs/reference/components.md` at build time, so the API reference
+  cannot drift from the repository reference.
+- Product facts: PyDataUI 2.26.1; native FastAPI/Starlette core (`pyrustapi` optional); 20 procedural shadcn
+  palettes + 32 curated themes = 52; State mutations require CSRF (Bearer exempt); all GitHub links point to
+  `aiboopathiraj/pydataui`.
 
-## 6. Conversion mechanics (stars & usage, honestly)
-- ⭐ Star CTA in hero + sidebar + end of Quick Start ("Star to bookmark — 1 click, helps others find it"). Never fake counts/popups blocking content.
-- Shields on README/docs: PyPI version/downloads, CI status, license — live numbers build trust.
-- Shareable assets: OG/social-preview image, per-page meta descriptions, clean URLs (§3) people can paste in issues/Stack Overflow.
-- "Used by" honesty: no invented logos/testimonials. This week, seed real proof: 3 template repos (dashboard, AI chat, FastAPI-mount) linked from Guides.
-- Release loop: changelog page + GitHub Releases link; docs version pinned to PyPI version (fix §1.5 drift first).
+## Site structure (docs-site/)
+- `app/` — landing, 16 docs routes, metadata/OpenGraph, `sitemap.ts`, `robots.ts`, `icon.svg`.
+- `components/` — Header (search + mobile drawer + theme toggle), Sidebar, Toc, DocsShell, CodeBlock/CodeFile,
+  Tabs, ThemeGrid (filter + click-to-copy), ApiReference (filter/search/copy), Search modal (⌘K / `/`).
+- `content/` — `nav.ts`, `search.ts`, generated `themes.ts`.
+- `lib/` — `snippets.ts`, `apiReference.ts`.
+- `scripts/redirects.mjs` — post-build redirects for old MkDocs URLs and `mkdocs.yml` redirect_maps
+  (58 legacy pages emitted into `out/`).
+- `scripts/og.py` — generates `public/og.png` (1200×630 social card).
+- `public/` — `favicon.svg`, `og.png`.
+- Build: `npm run build` → `next build && node scripts/redirects.mjs` (run inside `docs-site/`).
 
-## 7. Tech & migration
-- **Stay on MkDocs Material** (zero hosting change, search + versioning free). Add: `mkdocs-redirects`,
-  `mkdocstrings` (API reference generated from code — kills hand-written signature drift), `pymdownx.tabbed/superfences`.
-- Custom homepage only via `docs/index.md` overrides + small CSS (hero, cards, conversion table) — no framework rewrite, Pages-safe.
-- Redirect map old→new for all 45 current URLs; sitemap regenerated; test with `mkdocs build --strict`.
+## Verification performed
+- Clean `npm run build` succeeds (17 real routes + `/icon.svg`, `/robots.txt`, `/sitemap.xml`, 58 redirects).
+- All Python snippets verified against editable `pydataui` 2.26.1 in `.venv-docs`; all 59 Python blocks parse with
+  `ast.parse`; every `pdu.*` attribute used exists; key example apps run under the harness
+  (`verify_docs_snippets.py`).
+- Link/anchor checker across built HTML: 0 errors; all assets, redirects and search anchors resolve.
+- Headless Chromium visual + interaction QA at 1440px and 390px, dark and light: theme toggle persists, search
+  filters/keyboard navigation, copy buttons, theme filter/copy, API reference search/select/expand/copy, mobile
+  drawer and search; 0 console/page errors; no horizontal overflow on mobile.
+- Local static hosting under `/pydataui/` returns 200 for all routes and legacy redirects
+  (`FASTAPI_INTEGRATION_GUIDE/`, `guides/fastapi/`, `reference/quickref/`, `API_REFERENCE/`, `CONTRIBUTING/`,
+  `MOBILE_AND_DESKTOP/`, …).
 
-## 8. Build phases
-1. **Foundation:** fix claim/version truth (§1.5), new IA/nav, redirects, homepage hero + 10-s app + tabs. *(the funnel fix)*
-2. **Code pass:** rewrite Getting Started + 4 Guides code-first (each ≤5 min to first run); Streamlit conversion table.
-3. **Reference:** mkdocstrings component/API reference; themes picker grid; cheat-sheet page.
-4. **Polish:** screenshots/GIFs of every example actually running, OG image, mobile/print check, `mkdocs build --strict` + link check.
+## Deployment
+- `.github/workflows/deploy-docs.yml`: Node 22, `npm ci` + `npm run build` in `docs-site`, touches
+  `out/.nojekyll`, publishes `docs-site/out` to the `gh-pages` branch with `peaceiris/actions-gh-pages@v4`
+  (`force_orphan: true`).
+- Triggers on pushes to `main` touching `docs-site/**`, `docs/reference/components.md`, `examples/docs/**`,
+  `examples/counter_app.py`, or the workflow file; also `workflow_dispatch`.
+- GitHub Pages is configured to serve the `gh-pages` branch root (legacy source); that stays unchanged.
+- Live metadata: canonical/OG URLs use `https://aiboopathiraj.github.io/pydataui/`; `og.png` at `/pydataui/og.png`.
 
-## 9. Success metrics (measure, don't guess)
-GitHub stars (baseline 1), PyPI downloads/week, docs visitors landing→/getting-started click-through,
-time-to-first-snippet-copy if measurable via analytics. Review after 4 weeks live; iterate on the weakest step.
-
----
-**Needs from you before build:** ① confirm canonical story (Rust pyrustapi vs native-FastAPI-only claim — which is true for current PyPI 2.x?), ② screenshots/GIFs or should I generate/run examples?, ③ keep MkDocs Material or open to Docusaurus?
+## Notes / follow-ups
+- README and `pydataui docs` CLI now point to `https://aiboopathiraj.github.io/pydataui/`.
+- Optional polish: real screenshots/GIFs of running apps; live GitHub stars badge once > 0.
+- Old MkDocs markdown in `docs/` and `mkdocs.yml` stay in the repo as source/reference; the Next.js site is the
+  published artifact.

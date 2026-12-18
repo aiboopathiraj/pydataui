@@ -30,5 +30,7 @@ export const searchIndex: SearchEntry[] = [
   { title: 'Themes', href: '/docs/customize/themes', section: 'Customize & ship', keywords: 'zinc slate emerald 20 palettes 32 curated arc vercel dark_mode theme_toggle theme_picker custom' },
   { title: 'Deployment', href: '/docs/deployment', section: 'Customize & ship', keywords: 'uvicorn granian docker workers storage sqlite redis production security' },
   { title: 'CLI reference', href: '/docs/cli', section: 'Customize & ship', keywords: 'pydataui dev run new tui build check db bench generate add desktop mobile' },
-  { title: 'Cheat sheet', href: '/docs/cheat-sheet', section: 'Customize & ship', keywords: 'quick reference one page cheat sheet all' },
+  { title: 'API reference', href: '/docs/reference/api', section: 'Reference', keywords: 'api reference exports modules imports all names functions classes AuthManager App State list' },
+  { title: 'Cheat sheet', href: '/docs/cheat-sheet', section: 'Reference', keywords: 'quick reference one page cheat sheet all' },
+  { title: 'Community & contributing', href: '/docs/community', section: 'Project', keywords: 'community contribute contributing issues bug star github examples code of conduct' },
 ];

@@ -52,6 +52,9 @@ www/
 
 # Documentation build
 site/
+docs-site/.next/
+docs-site/out/
+docs-site/next-env.d.ts
 
 # Tooling
 .scopeforge/

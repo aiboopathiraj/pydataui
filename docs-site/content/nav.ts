@@ -33,6 +33,18 @@ export const docsNav: NavGroup[] = [
       { title: 'Themes', href: '/docs/customize/themes', description: '20 palettes, 32 curated themes and custom tokens.' },
       { title: 'Deployment', href: '/docs/deployment', description: 'Uvicorn/Granian, Docker, storage and security defaults.' },
       { title: 'CLI reference', href: '/docs/cli', description: 'dev, run, build, db, bench, tui and more.' },
+    ],
+  },
+  {
+    title: 'Project',
+    items: [
+      { title: 'Community & contributing', href: '/docs/community', description: 'Report issues, share examples and help other Python developers find PyDataUI.' },
+    ],
+  },
+  {
+    title: 'Reference',
+    items: [
+      { title: 'API reference', href: '/docs/reference/api', description: 'Every public export by module — searchable and click-to-copy.' },
       { title: 'Cheat sheet', href: '/docs/cheat-sheet', description: 'The one-page version of everything.' },
     ],
   },

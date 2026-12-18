@@ -197,6 +197,8 @@ if __name__ == "__main__":
           { href: '/docs/integrations/ai', title: 'AI & streaming', desc: 'Copilot chat, SSE streaming, background tasks and WebSocket channels.' },
           { href: '/docs/customize/themes', title: 'Themes', desc: 'All 52 themes, live switching and custom design tokens.' },
           { href: '/docs/deployment', title: 'Deployment', desc: 'Uvicorn, Granian, Docker, multi-worker storage and security defaults.' },
+          { href: '/docs/cli', title: 'CLI reference', desc: 'Scaffold, dev server, build, db migrate, bench and desktop/mobile shells.' },
+          { href: '/docs/reference/api', title: 'API reference', desc: 'All 407 public exports by module — filter and copy import statements.' },
           { href: '/docs/cheat-sheet', title: 'Cheat sheet', desc: 'The whole framework compressed onto one page.' },
         ]}
       />

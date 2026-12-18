@@ -308,7 +308,7 @@ def open_docs(args):
             webbrowser.open(f"file://{c}")
             return
 
-    docs_url = "https://rajboopathiking.github.io/pydataui/"
+    docs_url = "https://aiboopathiraj.github.io/pydataui/"
     print(f"🌐 Opening PyDataUI documentation: {docs_url}")
     webbrowser.open(docs_url)
 
