@@ -1,0 +1,3 @@
+module.exports=[18240,a=>{"use strict";var b=a.i(87924),c=a.i(72131);a.s(["Tabs",0,function({items:a,defaultIndex:d=0}){let[e,f]=(0,c.useState)(d);return(0,b.jsxs)("div",{className:"tabs",children:[(0,b.jsx)("div",{className:"tabs-bar",role:"tablist",children:a.map((a,c)=>(0,b.jsx)("button",{role:"tab","aria-selected":c===e,className:"tab-btn","data-active":c===e,onClick:()=>f(c),children:a.label},a.label))}),(0,b.jsx)("div",{className:"tabs-body",role:"tabpanel",children:a[e].content})]})}])}];
+
+//# sourceMappingURL=components_Tabs_tsx_06acr7rn8rb_h._.js.map

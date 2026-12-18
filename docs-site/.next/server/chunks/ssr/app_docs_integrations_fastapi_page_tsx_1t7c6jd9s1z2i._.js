@@ -1,0 +1,47 @@
+module.exports=[19600,a=>{"use strict";return a.a(async(b,c)=>{try{var d=a.i(7997),e=a.i(95936),f=a.i(94541),g=a.i(60789),h=a.i(6428),i=a.i(46424),j=a.i(42630),k=b([h,i]);[h,i]=k.then?(await k)():k;let l=[{id:"complete-example",title:"Complete example"},{id:"shared-memory",title:"Shared memory, shared process"},{id:"get-fastapi",title:"Get the real FastAPI app"},{id:"standard-features",title:"Depends, middleware & tasks"},{id:"mount",title:"Mount into an existing app"},{id:"entrypoints",title:"ASGI entry points"},{id:"next",title:"Next"}];a.s(["default",0,function(){return(0,d.jsxs)(f.f,{href:"/docs/integrations/fastapi",toc:l,children:[(0,d.jsxs)(j.P,{children:["The killer feature: ",(0,d.jsx)("strong",{children:"the UI and your API are the same process, the same memory."})," No CORS configuration, no HTTP hop between frontend and backend, no duplicated Pydantic models. PyDataUI is not a wrapper around FastAPI — it ",(0,d.jsx)("em",{children:"is"})," a FastAPI app with a reactive Python UI layer on top."]}),(0,d.jsx)(j.Q,{id:"complete-example",children:"Complete example"}),(0,d.jsxs)(j.P,{children:["One file with a PyDataUI dashboard, an ",(0,d.jsx)(j.e,{children:"APIRouter"})," under ",(0,d.jsx)(j.e,{children:"/api/v1"}),", a Pydantic request model and a shared in-memory ",(0,d.jsx)(j.e,{children:"JOBS"})," list. The UI shows how many jobs the API has accepted; the API appends to the same list the UI reads."]}),(0,d.jsx)(i.f,{path:"examples/docs/fastapi_mount.py"}),(0,d.jsx)(h.f,{lang:"bash",filename:"terminal",code:"python examples/docs/fastapi_mount.py                 # PyDataUI launcher (UI + /docs)\nuvicorn fastapi_mount:api --reload --port 8000     # or plain uvicorn — same result"}),(0,d.jsx)(j.P,{children:"Then open:"}),(0,d.jsxs)("ul",{children:[(0,d.jsxs)("li",{children:[(0,d.jsx)(j.e,{children:"http://127.0.0.1:8000/"})," — the UI dashboard"]}),(0,d.jsxs)("li",{children:[(0,d.jsx)(j.e,{children:"http://127.0.0.1:8000/api/v1/health"})," — JSON: ",(0,d.jsx)(j.e,{children:'{"status": "healthy", "jobs": 0}'})]}),(0,d.jsxs)("li",{children:[(0,d.jsx)(j.e,{children:"http://127.0.0.1:8000/docs"})," — interactive Swagger for every route"]})]}),(0,d.jsx)(j.Q,{id:"shared-memory",children:"Shared memory, shared process"}),(0,d.jsxs)(j.P,{children:["In the example, ",(0,d.jsx)(j.e,{children:"POST /api/v1/infer"})," appends a dict to the module-level ",(0,d.jsx)(j.e,{children:"JOBS"})," list, and the page handler renders ",(0,d.jsx)(j.e,{children:"len(JOBS)"}),". There is no database round-trip, no HTTP request from the page to the API and no JSON serialization between them — they touch the same Python object."]}),(0,d.jsx)(h.f,{lang:"bash",filename:"terminal",code:`$ curl -s -X POST localhost:8000/api/v1/infer \\
+    -H 'Content-Type: application/json' \\
+    -d '{"prompt": "summarize Q4 revenue", "model": "llama-3.3-70b"}'
+{"id":"job-102","model":"llama-3.3-70b","latency_ms":12.0}
+
+$ curl -s localhost:8000/api/v1/health
+{"status":"healthy","jobs":2}`}),(0,d.jsx)(g.f,{kind:"tip",title:"Why this beats separate services",children:(0,d.jsxs)("p",{children:["Internal tools usually start as a dashboard and grow an API for pipelines or notebooks. With PyDataUI both sides share models, caches, DB connections and background tasks from day one — and you can use"," ",(0,d.jsx)(j.e,{children:"Depends()"})," to reuse the same auth across UI and API."]})}),(0,d.jsx)(j.Q,{id:"get-fastapi",children:"Get the real FastAPI app"}),(0,d.jsxs)(j.P,{children:[(0,d.jsx)(j.e,{children:"api = pdu.get_fastapi()"})," returns the actual ",(0,d.jsx)(j.e,{children:"fastapi.FastAPI"})," instance. Everything you already know works — routers, dependencies, exception handlers, lifespan events, middleware and ",(0,d.jsx)(j.e,{children:"TestClient"}),":"]}),(0,d.jsx)(h.f,{filename:"gateway.py",code:`from fastapi import APIRouter, Depends, Header, HTTPException, BackgroundTasks
+from starlette.middleware.cors import CORSMiddleware
+import pydataui as pdu
+
+api = pdu.get_fastapi()                      # the real FastAPI app underneath
+
+api.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+def get_current_user(authorization: str = Header(default="")) -> str:
+    if not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing bearer token")
+    return "analyst@company.com"             # replace with real token verification
+
+def record_job(payload: dict) -> None:
+    audit_log.append(payload)                # runs after the response is sent
+
+router = APIRouter(prefix="/api/v1", tags=["gateway"])
+
+@router.post("/infer")
+async def infer(payload: dict, bg: BackgroundTasks, user: str = Depends(get_current_user)):
+    bg.add_task(record_job, payload)
+    return {"accepted": True, "user": user}
+
+api.include_router(router)                   # now at /api/v1/infer and in /docs`}),(0,d.jsx)(j.Q,{id:"standard-features",children:"Depends, middleware & tasks"}),(0,d.jsx)(j.P,{children:"Because the UI is served by the same FastAPI app, standard FastAPI features apply to both sides:"}),(0,d.jsx)(j.s,{head:["FastAPI feature","What works in PyDataUI"],rows:[[(0,d.jsx)(j.e,{children:"APIRouter"},"a"),"Include as many routers as you like with prefixes, tags and dependencies"],[(0,d.jsx)(j.e,{children:"Depends()"},"b"),"Header/query/cookie dependencies, shared auth helpers and generator dependencies"],[(0,d.jsx)(j.e,{children:"BackgroundTasks"},"c"),"Runs after the response — pair with @pdu.background for long UI-visible jobs"],[(0,d.jsx)(j.e,{children:"Middleware"},"d"),"CORS, trusted hosts, request IDs, timing — attached to pdu.get_fastapi()"],[(0,d.jsx)(j.e,{children:"Exception handlers"},"e"),"Custom JSON error shapes and validation responses via the FastAPI instance"],[(0,d.jsx)(j.e,{children:"Lifespan events"},"f"),"Load models or pools at startup and clean up at shutdown"],[(0,d.jsx)(j.e,{children:"TestClient"},"g"),"Exercise UI routes, API routes and auth in pytest with no server process"],[(0,d.jsx)(j.e,{children:"OpenAPI / Swagger"},"h"),"Free interactive docs at /docs and schema at /openapi.json"]]}),(0,d.jsxs)(j.P,{children:["A larger worked example — header-token auth dependency, CORS, background tasks and Swagger filtering — lives in"," ",(0,d.jsx)(j.e,{children:"examples/fastapi_track1_unified.py"})," in the repository."]}),(0,d.jsx)(j.Q,{id:"mount",children:"Mount into an existing app"}),(0,d.jsx)(j.P,{children:"Already have a production FastAPI service? Serve PyDataUI under a path instead of running a separate process:"}),(0,d.jsx)(h.f,{filename:"existing_api.py",code:`from fastapi import FastAPI
+import pydataui as pdu
+
+api = FastAPI(title="Existing API")          # your existing app
+
+@api.get("/api/v1/health")
+def health():
+    return {"status": "healthy"}
+
+# UI now lives at /ui — keep it clear of your /api prefixes.
+pdu.mount(api, pdu.get_app(), path="/ui")`}),(0,d.jsx)(g.f,{kind:"warn",title:"Avoid route collisions when mounting",children:(0,d.jsxs)("p",{children:["Mount the UI on a path that does not overlap your API prefixes — UI at ",(0,d.jsx)(j.e,{children:"/ui"})," and API under"," ",(0,d.jsx)(j.e,{children:"/api/..."})," is the tested layout. Then run ",(0,d.jsx)(j.e,{children:"uvicorn existing_api:api --reload"})," and open"," ",(0,d.jsx)(j.e,{children:"http://127.0.0.1:8000/ui"}),"."]})}),(0,d.jsx)(j.Q,{id:"entrypoints",children:"ASGI entry points"}),(0,d.jsx)(j.s,{head:["App style","Example entry point","Command"],rows:[["Procedural (pdu.*)",(0,d.jsx)(j.e,{children:"app:api — from pdu.get_fastapi()"},"a"),(0,d.jsx)(j.e,{children:"uvicorn app:api --reload --port 8000"},"b")],["Declarative (App)",(0,d.jsx)(j.e,{children:"app:app.asgi_app"},"c"),(0,d.jsx)(j.e,{children:"uvicorn app:app.asgi_app --host 0.0.0.0 --port 8000"},"d")],["Either — dev reload",(0,d.jsx)(j.e,{children:"app.py"},"e"),(0,d.jsx)(j.e,{children:"pydataui dev app.py --reload"},"f")],["Either — launcher",(0,d.jsx)(j.e,{children:"app.py"},"g"),(0,d.jsx)(j.e,{children:"python app.py"},"h")]]}),(0,d.jsxs)(j.P,{children:["Production commands, multi-worker storage and Docker are covered in"," ",(0,d.jsx)(e.default,{href:"/docs/deployment",children:"Deployment"}),". For real-time streaming inside FastAPI, see"," ",(0,d.jsx)(e.default,{href:"/docs/integrations/ai",children:"AI & streaming"}),"."]}),(0,d.jsx)(j.Q,{id:"next",children:"Next"}),(0,d.jsx)(j.K,{items:[{title:"Protect the API",body:(0,d.jsx)(e.default,{href:"/docs/integrations/auth#api-keys",children:"JWT, RBAC and pdu_live_… API keys →"})},{title:"Share state with the UI",body:(0,d.jsx)(e.default,{href:"/docs/core/state",children:"session_state, State classes and live values →"})},{title:"Streaming & channels",body:(0,d.jsx)(e.default,{href:"/docs/integrations/ai",children:"AI SSE endpoints, background tasks, WebSockets →"})},{title:"Full example file",body:(0,d.jsxs)("span",{children:[(0,d.jsx)(j.e,{children:"examples/fastapi_track1_unified.py"})," in the repository"]})}]})]})},"metadata",0,{title:"FastAPI embedding",description:"Embed PyDataUI in FastAPI or mount it into an existing service: get_fastapi(), APIRouter, Depends(), middleware, BackgroundTasks and shared memory."}]),c()}catch(a){c(a)}},!1)},4190,function(a){a.n(a.i(19600))}];
+
+//# sourceMappingURL=app_docs_integrations_fastapi_page_tsx_1t7c6jd9s1z2i._.js.map
